@@ -1,0 +1,120 @@
+/* --- /// SINISTER MODE /// --- */
+/* --- RESURRECTED & CORRUPTED --- */
+
+/* A corrupted overlay for the entire page, twitching with static */
+@keyframes static-jitter {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-1px, 1px); }
+    20% { transform: translate(1px, -1px); }
+    30% { transform: translate(-1px, -1px); }
+    40% { transform: translate(1px, 1px); }
+    50% { transform: translate(-2px, 0); }
+    60% { transform: translate(2px, 0); }
+    70% { transform: translate(0, -2px); }
+    80% { transform: translate(0, 2px); }
+    90% { transform: translate(-1px, 1px); }
+}
+
+/* A more violent, unstable flicker for text */
+@keyframes violent-flicker {
+    0%, 100% { text-shadow: 0 0 8px #ffffff, 0 0 20px #eeeeee, 0 0 40px #bbbbbb; opacity: 1; }
+    25% { text-shadow: 0 0 5px #ffffff, 0 0 15px #dddddd, 0 0 30px #aaaaaa; opacity: 0.7; }
+    50% { text-shadow: none; opacity: 0.9; }
+    75% { text-shadow: 0 0 8px #ffffff, 0 0 20px #cccccc; opacity: 0.6; }
+}
+
+/* A slow, ominous pulse for glowing containers */
+@keyframes blood-pulse {
+    0%, 100% { box-shadow: 0 0 20px #666666, 0 0 30px #666666 inset; border-color: #666666; }
+    50% { box-shadow: 0 0 30px #999999, 0 0 45px #999999 inset; border-color: #999999; }
+}
+
+/* Make the entire page descend into darkness */
+.sinister-mode {
+    background-color: #080808;
+    color: #eeeeee;
+    caret-color: #ffffff;
+}
+
+.sinister-mode::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0px, transparent 1px, transparent 3px);
+    background-size: 100% 3px;
+    opacity: 0.2;
+    animation: static-jitter 0.1s infinite linear;
+    z-index: 9999;
+}
+
+.sinister-mode h1 {
+    color: #ffffff;
+    text-shadow: 0 0 8px #ffffff, 0 0 20px #dddddd, 0 0 40px #bbbbbb;
+    animation: violent-flicker 3s infinite steps(1, start);
+    letter-spacing: 2px;
+}
+
+.sinister-mode .image-container img {
+    filter: grayscale(0.4) brightness(1.2) drop-shadow(0 0 15px #ffffff) drop-shadow(0 0 5px #cccccc);
+    transition: filter 0.5s ease-in-out;
+}
+.sinister-mode .image-container img:hover {
+    filter: grayscale(0) brightness(1.4) drop-shadow(0 0 25px #ffffff) drop-shadow(0 0 10px #dddddd);
+}
+
+.sinister-mode #submission-template {
+    background-color: #050505;
+    border: 2px solid #999999;
+    color: #f0f0f0;
+    box-shadow: 0 0 20px #999999, 0 0 30px #999999 inset;
+    animation: blood-pulse 6s infinite linear;
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.sinister-mode #submission-template:focus {
+    animation: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 30px #ffffff, 0 0 50px #dddddd, 0 0 60px #bbbbbb inset;
+    outline: none;
+}
+
+.sinister-mode #submission-template::placeholder {
+    color: #999999;
+    opacity: 0.8;
+}
+
+.sinister-mode a {
+    color: #dddddd;
+    text-decoration: none;
+    text-shadow: 0 0 5px #ffffff;
+    transition: all 0.3s ease;
+}
+.sinister-mode a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 15px #ffffff, 0 0 25px #dddddd;
+}
+
+.sinister-mode ::-webkit-scrollbar {
+    width: 12px;
+}
+
+.sinister-mode ::-webkit-scrollbar-track {
+    background: #000;
+    box-shadow: inset 0 0 6px rgba(200,200,200,0.5);
+}
+
+.sinister-mode ::-webkit-scrollbar-thumb {
+    background-color: #aaaaaa;
+    border-radius: 20px;
+    border: 3px solid #000;
+    box-shadow: 0 0 5px #ffffff;
+}
+
+.sinister-mode ::-webkit-scrollbar-thumb:hover {
+    background-color: #ffffff;
+    box-shadow: 0 0 15px #ffffff;
+}

@@ -1,0 +1,290 @@
+/* Import the pixelated font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* --- KEYFRAME ANIMATIONS --- */
+
+@keyframes text-flicker {
+    0%, 100% { text-shadow: 0 0 7px #ffffff, 0 0 12px #ffffff; opacity: 1; }
+    48%, 52% { text-shadow: 0 0 7px #ffffff, 0 0 12px #ffffff; opacity: 0.8; }
+    50% { text-shadow: none; opacity: 0.7; }
+}
+
+/* MODIFIED: Creates the top-left piece for a BL-to-TR split */
+@keyframes slash-and-shatter-top {
+    0% {
+        transform: translate(0, 0) rotate(0);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    20%, 40%, 100% {
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    40% {
+        transform: translate(-2%, -2%) rotate(-1deg);
+    }
+    100% {
+        transform: translate(-100%, -100%) rotate(-30deg) scale(0.5);
+        opacity: 0;
+        filter: blur(5px);
+    }
+}
+
+/* MODIFIED: Creates the bottom-right piece for a BL-to-TR split */
+@keyframes slash-and-shatter-bottom {
+    0% {
+        transform: translate(0, 0) rotate(0);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    20%, 40%, 100% {
+        clip-path: polygon(100% 100%, 0 100%, 50% 0);
+    }
+    40% {
+        transform: translate(2%, 2%) rotate(1deg);
+    }
+    100% {
+        transform: translate(100%, 100%) rotate(30deg) scale(0.5);
+        opacity: 0;
+        filter: blur(5px);
+    }
+}
+
+@keyframes draw-slash {
+    0% { transform: rotate(-45deg) scaleX(0); }
+    15% { transform: rotate(-45deg) scaleX(1); }
+    100% { transform: rotate(-45deg) scaleX(1); }
+}
+
+@keyframes trailblaze-effect {
+    0% { opacity: 0; }
+    10% { opacity: 0; }
+    15% { opacity: 1; }
+    40% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+
+/* --- BASE STYLES --- */
+
+body {
+    background-color: #000000;
+    color: #cccccc;
+    font-family: 'Press Start 2P', cursive;
+    margin: 0;
+    overflow: hidden; /* Keep this here to prevent scrollbars */
+    transition: background-color 0.5s ease-in-out;
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100% - 80px);
+}
+
+.image-container img {
+    max-width: 250px;
+    height: auto;
+    filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 2px #ffffff);
+    transition: filter 0.5s ease-in-out;
+}
+
+h1 {
+    color: #dddddd;
+    font-size: 2em;
+    animation: text-flicker 5s infinite linear;
+    margin-bottom: 30px;
+    flex-shrink: 0;
+    transition: color 0.5s ease-in-out, text-shadow 0.5s ease-in-out;
+}
+
+#submission-template {
+    width: 100%;
+    background-color: #0a0a0a;
+    border: 3px solid #dddddd;
+    color: #cccccc;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8em;
+    padding: 25px;
+    box-sizing: border-box;
+    line-height: 1.8;
+    box-shadow: 0 0 15px #dddddd;
+    transition: box-shadow 0.5s ease, border-color 0.5s ease, background-color 0.5s ease;
+    clip-path: polygon(0% 2%, 25% 2%, 28% 0%, 33% 2%, 70% 2%, 72% 0%, 75% 2%, 98% 2%, 98% 0%, 98% 30%, 100% 33%, 98% 36%, 98% 98%, 100% 98%, 80% 98%, 78% 100%, 74% 98%, 40% 98%, 37% 100%, 32% 98%, 2% 98%, 2% 100%, 2% 60%, 0% 57%, 2% 54%, 2% 2%);
+    flex-grow: 1;
+    min-height: 0;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    text-align: left;
+    cursor: text;
+}
+
+#submission-template:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 25px #ffffff, 0 0 40px #ffffff;
+}
+
+/* --- TRIGGER BUTTON --- */
+
+#trigger-button {
+    display: none;
+    margin-top: 30px;
+    background-color: transparent;
+    border: 3px solid #dddddd;
+    color: #dddddd;
+    font-family: 'Press Start 2P', cursive;
+    padding: 20px 40px;
+    font-size: 1.2em;
+    cursor: pointer;
+    box-shadow: 0 0 15px #dddddd, inset 0 0 15px #dddddd;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+#trigger-button:hover {
+    background-color: #ffffff;
+    color: #000;
+    box-shadow: 0 0 25px #ffffff, 0 0 45px #ffffff, inset 0 0 20px #cccccc;
+}
+
+/* --- CUTSCENE STYLES --- */
+
+#cutscene-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    display: none;
+    overflow: hidden;
+}
+
+.screen-half {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: #000;
+    z-index: 1001;
+}
+.screen-half.top { top: 0; }
+.screen-half.bottom { bottom: 0; }
+
+#cutscene-overlay.animate .screen-half.top {
+    animation: slash-and-shatter-top 2s forwards ease-in-out;
+}
+#cutscene-overlay.animate .screen-half.bottom {
+    animation: slash-and-shatter-bottom 2s forwards ease-in-out;
+}
+
+/* --- NEW SLASH EFFECT STYLES --- */
+
+#slash-effect-container {
+    position: fixed;
+    inset: 0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1002; 
+    pointer-events: none;
+}
+
+.slash-line {
+    position: absolute;
+    width: 200vw;
+    transform-origin: center;
+    transform: rotate(-45deg);
+}
+
+#slash-main {
+    height: 8px;
+    background-color: #000000;
+    border-top: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    box-shadow: 0 0 10px #ffffff; 
+}
+
+#slash-trail {
+    height: 12px;
+    background-color: #ffffff;
+    filter: blur(5px); 
+    opacity: 0;
+}
+
+#cutscene-overlay.animate #slash-main {
+    animation: draw-slash 2s forwards ease-out;
+}
+
+#cutscene-overlay.animate #slash-trail {
+    animation: trailblaze-effect 2s forwards ease-out;
+}
+
+/* --- ABILITIES SECTION --- */
+#abilities-section {
+    display: none;
+}
+
+#abilities-section strong {
+    color: #ffffff;
+    font-weight: normal; /* The font is already bold */
+}
+
+#abilities-section p {
+    margin: 1em 0;
+    white-space: normal; /* Allow paragraphs to wrap normally */
+}
+
+#abilities-section ul {
+    list-style-type: none;
+    padding-left: 1em;
+    margin: 1em 0;
+    white-space: normal; /* Allow lists to wrap normally */
+}
+
+#abilities-section li {
+    padding-left: 1.5em;
+    position: relative;
+    margin-bottom: 0.5em;
+}
+
+#abilities-section li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #dddddd;
+}
+
+.ability-details {
+    padding-left: 1.5em;
+    opacity: 0.9;
+    margin-top: 1em;
+}
+
+.ability-note {
+    opacity: 0.75;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+summary {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.2s ease;
+}
+summary:hover {
+    opacity: 0.7;
+}
